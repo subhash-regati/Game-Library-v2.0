@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+
+# Database (uncomment to avoid committing your personal game data)
+# db/*.db
+# db/*.db-journal
+
+# Logs
+*.log
+dev.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Env (keep .env checked in for default DATABASE_URL)
+# .env

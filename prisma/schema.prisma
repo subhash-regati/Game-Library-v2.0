@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Game {
+  id          String   @id @default(cuid())
+  title       String
+  coverUrl    String?
+  description String?
+  releaseYear Int?
+  developer   String?
+  publisher   String?
+  genres      String   @default("") // comma-separated
+  platforms   String   @default("") // comma-separated
+
+  // User tracking
+  status      String   @default("") // "", "played", "playing", "backlog", "wishlist", "dropped"
+  rating      Int? // 1-5, null if unrated
+  review      String?
+  hoursPlayed Float?
+  favorite    Boolean  @default(false)
+  trophy      String? // null, "bronze", "silver", "gold" (only for played games)
+  backedUp    Boolean  @default(false) // has the user backed up this game's save/data
+
+  // External id (RAWG)
+  rawgId      Int?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  listItems   ListItem[]
+}
+
+model List {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  items       ListItem[]
+}
+
+model ListItem {
+  id        String   @id @default(cuid())
+  listId    String
+  gameId    String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  list      List     @relation(fields: [listId], references: [id], onDelete: Cascade)
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([listId, gameId])
+}
+
+model Setting {
+  id    String @id
+  value String @default("")
+}
